@@ -1,0 +1,44 @@
+[package]
+name = "wifi-audit-firmware"
+version = "0.1.0"
+description = "WIFI-AUDIT firmware for the ESP32 (Xtensa) with ESP-IDF"
+edition = "2024"
+license = "MIT"
+rust-version = "1.85"
+
+[[bin]]
+name = "wifi-audit-firmware"
+# The ESP-IDF target has no test harness.
+harness = false
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+wifi-audit-protocol = { path = "../protocol" }
+esp-idf-svc = "0.54.2"
+log = "0.4.35"
+anyhow = "1.0.105"
+
+[build-dependencies]
+embuild = "0.33.7"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+# esp_chip_info.h is not in the default esp-idf-sys bindings.
+[[package.metadata.esp-idf-sys.extra_components]]
+bindings_header = "bindings.h"
