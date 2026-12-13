@@ -24,3 +24,5 @@ rustc-ice-*.txt
 #.idea/
 
 /target
+# ESP-IDF checkout when the tools dir is not set
+.embuild/

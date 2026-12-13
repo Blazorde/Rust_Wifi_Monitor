@@ -1,6 +1,30 @@
-[package]
-name = "hello-rust"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+resolver = "3"
+members = ["protocol", "cli"]
+exclude = ["firmware"]
 
-[dependencies]
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+wifi-audit-protocol = { path = "protocol" }
+serde = { version = "1.0.230", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["alloc"] }
+thiserror = { version = "2.0.21", default-features = false }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+serialport = { version = "4.10.1", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
