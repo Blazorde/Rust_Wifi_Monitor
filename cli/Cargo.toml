@@ -1,0 +1,17 @@
+[package]
+name = "wifi-audit"
+version = "0.1.0"
+description = "Command line client for the WIFI-AUDIT device"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wifi-audit-protocol.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serialport.workspace = true
+thiserror = { workspace = true, features = ["std"] }
+
+[lints]
+workspace = true
